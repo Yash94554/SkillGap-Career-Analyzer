@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SkillGap helps students assess career skills, discover learning gaps and build a practical learning roadmap.">
+  <title>SkillGap | Career Skill Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="SkillGap home">
+        <span class="brand-mark">S<span>G</span></span>
+        <span><strong>SkillGap</strong><small>CAREER INTELLIGENCE</small></span>
+      </a>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="main-nav">
+        <a class="nav-link active" href="#dashboard" data-view="dashboard"><span>▦</span> Overview</a>
+        <a class="nav-link" href="#analyzer" data-view="analyzer"><span>⌁</span> Skill Analyzer</a>
+        <a class="nav-link" href="#report" data-view="report"><span>▤</span> My Report</a>
+        <a class="nav-link" href="#quiz" data-view="quiz"><span>◉</span> Knowledge Quiz</a>
+        <a class="nav-link" href="#learning" data-view="learning"><span>↗</span> Learning Hub</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><span class="help-icon">✦</span><strong>Keep growing.</strong><p>Small, consistent steps build career-ready skills.</p></div>
+        <div class="profile-mini"><div class="avatar">SG</div><div><strong>SkillGap</strong><small>Student workspace</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle" aria-label="Toggle navigation">☰</button>
+        <div><span class="eyebrow">YOUR CAREER, WITH CLARITY</span><h1 id="pageTitle">Overview</h1></div>
+        <div class="topbar-right"><span class="status-dot"></span><span>Personal learning space</span><div class="top-avatar">SG</div></div>
+      </header>
+
+      <section class="view active-view" id="dashboard">
+        <div class="hero">
+          <div class="hero-copy"><span class="pill light-pill">CAREER SKILL INTELLIGENCE</span><h2>Turn your skills into your <em>next opportunity.</em></h2><p>Understand where you stand, identify what to learn next, and move towards your career goal with a clear plan.</p><a class="btn btn-light" href="#analyzer" data-view="analyzer">Start skill assessment <span>→</span></a></div>
+          <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-center"><span>SG</span><small>GROW WITH INTENT</small></div><div class="float-card float-top"><span class="float-icon">↗</span><span><b>Build skills</b><small>One step at a time</small></span></div><div class="float-card float-bottom"><span class="float-icon">✓</span><span><b>Track progress</b><small>Know your next move</small></span></div></div>
+        </div>
+        <div class="section-heading"><div><span class="eyebrow">GET STARTED</span><h2>A clearer path starts here</h2></div><p>Choose a tool to move forward.</p></div>
+        <div class="feature-grid">
+          <a class="feature-card" href="#analyzer" data-view="analyzer"><div class="feature-icon purple">⌁</div><span class="card-kicker">01 / ASSESS</span><h3>Analyze your skills</h3><p>Compare your current skills with the requirements of a career path.</p><span class="card-arrow">Explore analyzer ↗</span></a>
+          <a class="feature-card" href="#quiz" data-view="quiz"><div class="feature-icon blue">◉</div><span class="card-kicker">02 / TEST</span><h3>Test your knowledge</h3><p>Attempt a focused 10-question quiz for your chosen specialisation.</p><span class="card-arrow">Take a quiz ↗</span></a>
+          <a class="feature-card" href="#learning" data-view="learning"><div class="feature-icon orange">↗</div><span class="card-kicker">03 / LEARN</span><h3>Build your next step</h3><p>Find useful learning resources and follow a practical roadmap.</p><span class="card-arrow">Visit learning hub ↗</span></a>
+        </div>
+        <div class="notice"><span>✦</span><p><strong>A useful reminder</strong> — This project provides a learning-oriented skill checklist, not a formal hiring assessment or guarantee of job readiness.</p></div>
+      </section>
+
+      <section class="view" id="analyzer">
+        <div class="intro-block"><span class="eyebrow">01 / SKILL ASSESSMENT</span><h2>Know your current skill set.</h2><p>Choose a career direction and select the skills you have practised. Be honest—this is a tool for planning your growth, not judging your ability.</p></div>
+        <form id="analyzerForm" class="panel">
+          <div class="form-heading"><div><span class="step-number">01</span><h3>Your profile</h3></div><span class="muted">Required information</span></div>
+          <div class="form-grid">
+            <label class="field">Your name<input type="text" id="studentName" placeholder="Enter your name" maxlength="60"><small class="field-error" id="nameError"></small></label>
+            <label class="field">Career specialisation<select id="careerSelect"><option value="">Choose your career path</option></select><small class="field-error" id="careerError"></small></label>
+          </div>
+          <div class="form-heading skills-heading"><div><span class="step-number">02</span><h3>Choose your skills</h3></div><span class="muted" id="skillCount">0 selected</span></div>
+          <p class="form-hint">Select the skills you already know or have practised. You can select more as you learn.</p>
+          <div id="skillChecklist" class="skill-grid empty-state">Choose a career specialisation to see its skill checklist.</div>
+          <small class="field-error" id="skillsError"></small>
+          <div class="form-actions"><button type="reset" class="btn btn-ghost" id="resetAnalyzer">Reset</button><button type="submit" class="btn btn-primary">Analyze my skills <span>→</span></button></div>
+        </form>
+      </section>
+
+      <section class="view" id="report">
+        <div class="intro-block"><span class="eyebrow">02 / YOUR RESULTS</span><h2>Your skill gap report.</h2><p>A snapshot of your selected skills and the areas you can focus on next.</p></div>
+        <div id="emptyReport" class="panel empty-report"><div class="empty-symbol">▤</div><h3>Your report will appear here</h3><p>Complete the skill assessment to generate your personalised report and learning roadmap.</p><a href="#analyzer" data-view="analyzer" class="btn btn-primary">Start assessment →</a></div>
+        <div id="reportContent" class="hidden">
+          <div class="report-banner"><div><span class="eyebrow">SKILLGAP ASSESSMENT</span><h2 id="reportGreeting">Your career snapshot</h2><p id="reportCareer"></p></div><button class="btn btn-light" id="downloadReport">Download report ↓</button></div>
+          <div class="metric-grid"><div class="metric-card"><span>Skill coverage</span><strong id="coverageValue">0%</strong><div class="progress-track"><div id="coverageBar" class="progress-fill"></div></div><small>Based on this checklist</small></div><div class="metric-card"><span>Skills selected</span><strong id="selectedValue">0</strong><small>Skills you marked as known</small></div><div class="metric-card"><span>Areas to develop</span><strong id="missingValue">0</strong><small>Skills not selected yet</small></div></div>
+          <div class="report-columns"><div class="panel"><div class="panel-title"><h3>Your current skills</h3><span class="tag tag-green">Selected</span></div><ul id="knownList" class="result-list"></ul></div><div class="panel"><div class="panel-title"><h3>Skills to explore</h3><span class="tag tag-orange">Next focus</span></div><ul id="missingList" class="result-list"></ul></div></div>
+          <div class="panel roadmap-panel"><div class="panel-title"><div><span class="eyebrow">YOUR NEXT SIX WEEKS</span><h3>Suggested learning roadmap</h3></div></div><div id="roadmap" class="roadmap"></div></div>
+          <p class="disclaimer">Note: Skill coverage is calculated from the checklist in this student project. It does not measure practical proficiency, professional experience or actual job readiness.</p>
+        </div>
+      </section>
+
+      <section class="view" id="quiz">
+        <div class="intro-block"><span class="eyebrow">03 / KNOWLEDGE CHECK</span><h2>Challenge what you know.</h2><p>Choose a specialisation and answer ten foundational questions. Your result is shown when you submit the quiz.</p></div>
+        <div class="panel quiz-panel">
+          <div class="quiz-select-row"><label class="field">Choose a specialisation<select id="quizCareer"><option value="">Select a career path</option></select></label><button id="startQuiz" class="btn btn-primary">Start quiz →</button></div>
+          <div id="quizArea" class="hidden"><div class="quiz-progress"><span id="questionCounter">Question 1 of 10</span><span id="quizProgressText">10% complete</span></div><div class="progress-track"><div id="quizProgressBar" class="progress-fill"></div></div><div class="question-card"><span class="question-label" id="questionCategory">KNOWLEDGE CHECK</span><h3 id="questionText"></h3><div id="answerOptions" class="answer-options"></div></div><div class="quiz-controls"><button id="prevQuestion" class="btn btn-ghost">← Previous</button><button id="nextQuestion" class="btn btn-primary">Next question →</button><button id="submitQuiz" class="btn btn-primary hidden">Submit quiz ✓</button></div></div>
+          <div id="quizResult" class="quiz-result hidden"></div>
+        </div>
+      </section>
+
+      <section class="view" id="learning">
+        <div class="intro-block"><span class="eyebrow">04 / LEARNING HUB</span><h2>Keep learning. Keep building.</h2><p>Use these learning platforms to strengthen fundamentals, practise consistently and build projects.</p></div>
+        <div class="resource-grid" id="resourceGrid"></div>
+        <div class="panel learning-tip"><span class="feature-icon purple">✦</span><div><h3>Learn by doing</h3><p>After learning a concept, apply it in a small project. A working project helps turn theoretical knowledge into demonstrable skills.</p></div></div>
+      </section>
+      <footer class="footer"><span>© 2026 SkillGap · BCA AIML student project</span><span>Built for learning and career exploration</span></footer>
+    </main>
+  </div>
+</body>
+</html>
